@@ -40,8 +40,6 @@ This repository is a fresh, sanitized source snapshot. It contains no live datab
 
 Keep `.env.local`, downloaded invoices, exports, screenshots and database backups out of Git. Enter your financial details only in your authenticated Billing form. The included SQL scopes records and attachments to the signed-in user; verify isolation with two accounts before opening your installation to others.
 
-This is application source, not a copy of a live hosted workspace. Publishing it does not publish or migrate any existing financial records.
-
 ## Assets
 
 The room uses generated artwork and an illustrated avatar with limited side-to-side movement. The PDF font license is in [public/fonts/LICENSE.txt](public/fonts/LICENSE.txt). Music attribution and its CC BY 4.0 license are in [public/audio/CREDITS.txt](public/audio/CREDITS.txt). See [ASSETS.md](ASSETS.md) before redistributing assets.
