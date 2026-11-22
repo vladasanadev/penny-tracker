@@ -1,0 +1,21 @@
+{
+  "originalBytes": 2760456,
+  "mobile": {
+    "garden": 87258,
+    "stone": 33970,
+    "satin": 688,
+    "pig": 2768,
+    "velvet": 5496,
+    "seated": 26452,
+    "reaching": 29396
+  },
+  "desktop": {
+    "garden": 134712,
+    "stone": 65188,
+    "satin": 5346,
+    "pig": 5962,
+    "velvet": 19384,
+    "seated": 41136,
+    "reaching": 46466
+  }
+}

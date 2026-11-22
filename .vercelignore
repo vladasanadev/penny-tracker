@@ -1,0 +1,9 @@
+.git
+.next
+node_modules
+.env*
+tmp
+outputs
+exports
+backups
+*.tsbuildinfo

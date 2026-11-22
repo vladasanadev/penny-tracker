@@ -1,0 +1,9 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {draftFollowup} from '../lib/followup.ts';
+const base={title:'Example Platform',brands:'Example Platform · one video',contact:null,amount:25000,status:'unpaid',method:'platform',posted:'2030-11-13',due:'2030-12-13',invoiceStatus:'not_needed'};
+test('future platform payout is lowercase, starts hey, includes real date without calling it overdue',()=>{const text=draftFollowup(base,'2030-11-21');assert.equal(text,text.toLowerCase());assert.ok(text.startsWith('hey,'));assert.match(text,/\$250 payout/);assert.match(text,/dec 13, 2030/);assert.doesNotMatch(text,/still outstanding|was due/)});
+test('overdue follow-up is firm and only refers to prior messages when logged',()=>{const first=draftFollowup(base,'2030-12-14');assert.match(first,/was due/);assert.doesNotMatch(first,/already followed up|following up again/);assert.match(draftFollowup(base,'2030-12-14',1),/confirmed date rather than an open-ended update/)});
+test('missing invoice and terms do not invent a deadline or say invoice was sent',()=>{const text=draftFollowup({...base,title:'Example Brand',brands:'Example Brand',contact:'Alex',due:null,invoiceStatus:'needed'},'2030-11-21');assert.ok(text.startsWith('hey alex,'));assert.match(text,/billing details/);assert.doesNotMatch(text,/overdue|was due|invoice has been sent|30 days/)});
+test('unknown amount and payment status stay unconfirmed',()=>{const text=draftFollowup({...base,amount:null,status:'unconfirmed',due:null},'2030-11-21');assert.doesNotMatch(text,/\$0|\$250|overdue/);assert.match(text,/whether it’s been sent/)});
+test('due today and paid records do not receive overdue language',()=>{assert.match(draftFollowup(base,'2030-12-13'),/due today/);const paid=draftFollowup({...base,status:'paid'},'2030-12-14');assert.doesNotMatch(paid,/outstanding|need a clear payment date/);assert.match(paid,/received/)});
