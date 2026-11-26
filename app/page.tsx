@@ -1,5 +1,3 @@
-import Ledger from './ledger';
 import RoomWelcome from './room/welcome';
-import {hasSession} from '../lib/session';
-export const dynamic='force-dynamic';
-export default async function Home(){return await hasSession()?<Ledger/>:<RoomWelcome/>;}
+// Always public sample data, including for authenticated owners.
+export default function Home(){return <RoomWelcome/>;}

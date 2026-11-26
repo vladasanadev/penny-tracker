@@ -13,6 +13,10 @@ A private client payment tracker with a cozy interactive 3D room and a focused i
 
 **AI API calls are disabled. No OpenAI API key or API credits are required.**
 
+## Public demo and private workspace
+
+The homepage always shows fictional sample payments, including when you are signed in. Real records are only loaded inside the authenticated `/workspace` and `/desk` routes. `/start` explains how to create a personal installation; Google sign-in appears when Supabase is configured.
+
 ## Start locally
 
 Use Node.js 24 LTS.

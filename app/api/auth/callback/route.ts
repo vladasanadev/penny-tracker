@@ -6,5 +6,5 @@ export async function GET(req:Request){
  if(new URL(req.url).origin!==ORIGIN||!proof||!verifier||proof.challenge!==challenge(verifier))return new Response('This sign-in link expired. Return to Penny and sign in again.',{status:401,headers});
  jar.set(LOGIN,'',{...cookieOptions,maxAge:0});
  jar.set(SESSION,sign({purpose:'session',aud:ORIGIN,sub:'owner',exp:Math.floor(Date.now()/1000)+7*86400}),{...cookieOptions,maxAge:7*86400});
- return new Response(null,{status:303,headers:{...headers,Location:ORIGIN}});
+ return new Response(null,{status:303,headers:{...headers,Location:ORIGIN+'/workspace'}});
 }
